@@ -1,0 +1,36 @@
+#!/bin/sh
+
+# Mod key (Mod$ = Super/Logo key)
+MOD="Mod4"
+
+# Set wallpaper
+riverctl spawn "swaybg -i ~/Pictures/renaissance-art-collection/michelangelo-creation-of-adam-cropped.jpg -m fill &
+"
+# Clean up and/or Initialize background layouts
+riverctl spawn "pipewire &"
+sleep 1
+riverctl spawn "wireplumber &"
+riverctl spawn "pipewire-pulse &"
+# Set window border width and colors
+riverctl border-width 2
+riverctl border-color-focused "0xFFE0E0E0"
+riverctl border-color-unfocused "0x771A1A1A"
+
+# Set global window gaps
+riverctl set-gaps 5
+
+# Set default layout generator
+riverctl default-layout rivertile
+
+rivertile -main-ratio 0.5 &
+# Source modular configuration files
+RIVER_DIR="$HOME/.config/river"
+. "$RIVER_DIR/input.sh"
+. "$RIVER_DIR/keybinds.sh"
+. "$RIVER_DIR/rules.sh"
+
+# Swayidle configuration
+#riverctl spawn "swayidle -w \
+#	timeout 900 'swaylock -f -c 000000' \
+#	timeout 1200 'riverctl control-output * power off' resume 'riverctl control-output * power on' \
+#	before-sleep 'swaylock -f -c 000000' &"
